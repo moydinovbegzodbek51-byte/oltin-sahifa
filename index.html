@@ -97,40 +97,44 @@ const CHANNEL_BONUS = 50;      // har bir kanal uchun bonus
 const BOOKS = [
  {"id": "own1", "title": "Mening she'rlarim", "author": "Muallif (siz)", "price": 0, "color": "#c0392b", "tag": "Muallif kitobi", "desc": "Muallifning birinchi she'rlar to'plami.", "text": "Bu yerga matnni yozing.", "origin": "uz"},
  {"id": "own2", "title": "Mening kitobim", "author": "Muallif (siz)", "price": 40, "color": "#8e44ad", "tag": "Muallif kitobi", "desc": "Muallifning yangi kitobi. Tez orada!", "text": "Bu yerga matnni yozing.", "origin": "uz"},
- {"id": "otkan-kunlar", "title": "O'tkan kunlar", "author": "Abdulla Qodiriy", "price": 0, "color": "#2c7a7b", "tag": "Roman", "desc": "O'zbek adabiyotining birinchi romani: Otabek va Kumushning sevgi qissasi.", "pdf": "books/Õtgan_kunlar.pdf", "origin": "uz"},
- {"id": "kecha-va-kunduz", "title": "Kecha va kunduz", "author": "Cho'lpon", "price": 0, "color": "#1f4e79", "tag": "Roman", "desc": "Jadidlar davri, Miryoqub va Zebi taqdiri haqida roman.", "pdf": "books/kecha_va_kunduz.pdf", "origin": "uz"},
- {"id": "mehrobdan-chayon", "title": "Mehrobdan chayon", "author": "Abdulla Qodiriy", "price": 30, "color": "#b7791f", "tag": "Roman", "desc": "Xonlik davri, saroy fitnalari va sevgi haqida tarixiy roman.", "pdf": "books/Mehrobdan_chayon.pdf", "origin": "uz"},
- {"id": "sarob", "title": "Sarob", "author": "Abdulla Qahhor", "price": 35, "color": "#5d6d7e", "tag": "Roman", "desc": "Abdulla Qahhorning mashhur romani.", "pdf": "books/Abdulla_Qahhor._Sarob_kitoblar_pdf.pdf", "origin": "uz"},
- {"id": "dunyoning-ishlari", "title": "Dunyoning ishlari", "author": "O'tkir Hoshimov", "price": 45, "color": "#34495e", "tag": "Qissa", "desc": "Ona, bolalik va hayot haqida samimiy asar.", "pdf": "books/Dunyoning_ishlari.pdf", "origin": "uz"},
- {"id": "ikki-eshik-orasi", "title": "Ikki eshik orasi", "author": "O'tkir Hoshimov", "price": 70, "color": "#7b3f61", "tag": "Roman", "desc": "Hayot va taqdir haqida o'ylantiruvchi roman.", "pdf": "books/Ikki_eshik_orasi.pdf", "origin": "uz"},
- {"id": "nur-borki-soya-bor", "title": "Nur borki, soya bor", "author": "O'tkir Hoshimov", "price": 55, "color": "#455a64", "tag": "Roman", "desc": "O'tkir Hoshimovning hayotiy romani.", "pdf": "books/Nur_borki_soya_bor_Otkir_Hoshimov.pdf", "origin": "uz"},
- {"id": "bahor-qaytmaydi", "title": "Bahor qaytmaydi", "author": "O'tkir Hoshimov", "price": 30, "color": "#c2185b", "tag": "Qissa", "desc": "Sevgi haqida qissa («Sevishganlar xonasi» turkumidan).", "pdf": "books/Bahor_qaytmaydi_kitoblar_pdf.pdf", "origin": "uz"},
- {"id": "asrga-tatigulik-kun", "title": "Asrga tatigulik kun", "author": "Chingiz Aytmatov", "price": 80, "color": "#8d6e63", "tag": "Roman", "desc": "Aytmatovning jahonga mashhur romani.", "pdf": "books/Asrga_tatigulik_kun.PDF", "origin": "world"},
- {"id": "besh-bolali-yigitcha", "title": "Besh bolali yigitcha", "author": "Xudoyberdi To'xtaboyev", "price": 40, "color": "#d35400", "tag": "Bolalar", "desc": "Sarguzasht va hazilga boy roman.", "pdf": "books/Besh_bolali_yigitcha.pdf", "origin": "uz"},
- {"id": "goroglining-tugilishi", "title": "Go'ro'g'lining tug'ilishi", "author": "Xalq dostoni", "price": 35, "color": "#00796b", "tag": "Doston", "desc": "Go'ro'g'li turkumidagi dostonlardan biri.", "pdf": "books/Goroglining_tugilishi_doston.pdf", "origin": "uz"},
- {"id": "boburnoma", "title": "Boburnoma", "author": "Zahiriddin Muhammad Bobur", "price": 100, "color": "#6d4c41", "tag": "Tarix", "desc": "Boburning o'z qalamidan tarixiy xotiralar (akademik nashr).", "pdf": "books/Boburnoma_akademik_nashr_kitoblar_pdf.pdf", "origin": "uz"},
- {"id": "on-negr-bolasi", "title": "O'n negr bolasi", "author": "Agata Kristi", "price": 50, "color": "#212121", "tag": "Detektiv", "desc": "Kristining eng mashhur detektiv romani.", "pdf": "books/Agata_Kristi_-_10_ta_negr_bolasi.pdf", "origin": "world"},
- {"id": "alkimyogar", "title": "Alkimyogar", "author": "Paulo Koelo", "price": 45, "color": "#f39c12", "tag": "Roman", "desc": "O'z orzusi sari yo'l olgan cho'pon haqida masal-roman.", "pdf": "books/Alkimyogar_kitoblar_pdf.pdf", "origin": "world"},
- {"id": "sherlok-xolms", "title": "Sherlok Xolms va doktor Uotsonning sarguzashtlari", "author": "Artur Konan Doyl", "price": 80, "color": "#37474f", "tag": "Detektiv", "desc": "Dunyoga mashhur detektiv Sherlok Xolms hikoyalari.", "pdf": "books/SHERLOK_XOLMS_VA___DOKTOR_UOTSONNING___SARGUZASHTLARI.pdf", "origin": "world"},
- {"id": "qizil-ajdarho", "title": "Qizil ajdarho", "author": "Tomas Xarris", "price": 85, "color": "#b71c1c", "tag": "Triller", "desc": "O'tkir syujetli psixologik triller.", "pdf": "books/Qizil_ajdarho.pdf", "origin": "world"},
- {"id": "yolgizlikning-yuz-yili", "title": "Yolg'izlikning yuz yili", "author": "Gabriel Garsia Markes", "price": 90, "color": "#2e7d32", "tag": "Roman", "desc": "Jahon adabiyotining buyuk romanlaridan biri.", "pdf": "books/Yolg_izlikning_yuz_yili_kitoblar_pdf.pdf", "origin": "world"},
- {"id": "uliss", "title": "Uliss", "author": "Jeyms Joys", "price": 100, "color": "#283593", "tag": "Roman", "desc": "XX asr adabiyotining eng murakkab va mashhur romani.", "pdf": "books/Uliss_sarguzashtlari_kitoblar_pdf.pdf", "origin": "world"},
- {"id": "doktor-moro-oroli", "title": "Doktor Moro oroli", "author": "Gerbert Uells", "price": 40, "color": "#00838f", "tag": "Fantastika", "desc": "Ilmiy fantastika romani.", "pdf": "books/Doktor_Moro_oroli_kitoblar_pdf.pdf", "origin": "world"},
- {"id": "on-besh-yoshli-kapitan", "title": "O'n besh yoshli kapitan", "author": "Jyul Vern", "price": 75, "color": "#0277bd", "tag": "Sarguzasht", "desc": "Dengiz sarguzashtlari haqida roman.", "pdf": "books/On_besh_yoshli_kapitan_kitoblar_pdf.pdf", "origin": "world"},
- {"id": "tom-soyerning-sarguzashtlari", "title": "Tom Soyerning boshidan kechirganlari", "author": "Mark Tven", "price": 45, "color": "#ef6c00", "tag": "Bolalar", "desc": "Sho'x bola Tomning sarguzashtlari.", "pdf": "books/Tom_Soyerning_boshidan_kechirganlari_kitoblar_pdf.pdf", "origin": "world"},
- {"id": "shahzoda-va-gado", "title": "Shahzoda va gado", "author": "Mark Tven", "price": 50, "color": "#6a1b9a", "tag": "Bolalar", "desc": "Ikki o'xshash bolaning taqdiri haqida asar.", "pdf": "books/Mark_Tven._Shahzoda_va_gado.pdf", "origin": "world"},
- {"id": "choliqushi", "title": "Choliqushi", "author": "Rashod Nuri Guntekin", "price": 75, "color": "#ad1457", "tag": "Roman", "desc": "Turk adabiyotining sevimli romani.", "pdf": "books/Choliqushi.pdf", "origin": "world"},
- {"id": "urush-odamlari", "title": "Urush odamlari", "author": "Nazar Eshonqul", "price": 25, "color": "#455a64", "tag": "Qissa", "desc": "Nazar Eshonqulning qissasi.", "pdf": "books/Urush_odamlari_kitoblar_pdf.pdf", "origin": "uz"},
- {"id": "ogirlangan-bolalik", "title": "O'g'irlangan bolalik", "author": "Komil Sindarov", "price": 55, "color": "#4e342e", "tag": "Detektiv", "desc": "XXI asr o'zbek detektivi.", "pdf": "books/Ogirlangan_bolalik.pdf", "origin": "uz"},
- {"id": "tosiqlarga-qaramay-sevdik", "title": "To'siqlarga qaramay sevdik", "author": "Mirach Chag'ri Oqtosh", "price": 45, "color": "#e91e63", "tag": "Roman", "desc": "Sevgi haqida roman.", "pdf": "books/Tosiqlarga_qaramay_sevdik_Mirach_Chagriy_Oqtosh.pdf", "origin": "world"},
- {"id": "sen-mening-qalbimdasan", "title": "Sen mening qalbimdasan", "author": "Mehmet Erjan", "price": 45, "color": "#d81b60", "tag": "Roman", "desc": "Sevgi va taqdir haqida roman.", "pdf": "books/Sen_mening_qalbimdasan.pdf", "origin": "world"},
- {"id": "bazilar-olisdan-sevarlar", "title": "Ba'zilar olisdan sevarlar", "author": "Halis Karabenli", "price": 50, "color": "#546e7a", "tag": "Roman", "desc": "Halis Karabenlining sevgi haqidagi kitobi.", "pdf": "books/Bazilar_olisdan_sevarlar_kitoblar_pdf.pdf", "origin": "world"},
- {"id": "ogay-ona", "title": "O'gay ona", "author": "Ahmad Lutfiy Qozonchi", "price": 25, "color": "#795548", "tag": "Roman", "desc": "Ahmad Lutfiy Qozonchining romani.", "pdf": "books/O_gay_ona_kitoblar_pdf.pdf", "origin": "world"},
- {"id": "hayotga-muhabbat", "title": "Hayotga muhabbat", "author": "Jek London", "price": 0, "color": "#2e9e57", "tag": "Hikoya", "desc": "Jek Londonning qisqa hikoyasi.", "pdf": "books/Hayotga_muhabbat.pdf", "origin": "world"},
- {"id": "bori-ogli", "title": "Bo'ri o'g'li", "author": "Jek London", "price": 0, "color": "#33691e", "tag": "Hikoya", "desc": "Jek Londonning qisqa hikoyasi.", "pdf": "books/Bori_ogli_kitoblar_pdf.pdf", "origin": "world"},
- {"id": "hech-bir-uchrashuv-tasodif-emas", "title": "Hech bir uchrashuv tasodif emas", "author": "Hakan Mengyuch", "price": 0, "color": "#00897b", "tag": "Hikmat", "desc": "Hayot falsafasi haqida qisqa kitob.", "pdf": "books/Hech_bir_uchrashuv_tasodif_emas.pdf", "origin": "world"},
- {"id": "chol-va-dengiz", "title": "Chol va dengiz", "author": "Ernest Xeminguey", "price": 0, "color": "#0d47a1", "tag": "Qissa", "desc": "Baliqchi chol va katta baliq haqida mashhur qissa.", "pdf": "books/Chol_va_dengiz_kitoblar_pdf.pdf", "origin": "world"},
- {"id": "molxona", "title": "Molxona (Hayvonlar xo'jaligi)", "author": "Jorj Oruell", "price": 0, "color": "#6d4c41", "tag": "Qissa", "desc": "Hayvonlar xo'jaligi haqida g'aroyib qissa.", "pdf": "books/Molxona.pdf", "origin": "world"}
+ {"id": "otkan-kunlar", "title": "O'tkan kunlar", "author": "Abdulla Qodiriy", "price": 0, "color": "#2c7a7b", "tag": "Roman", "desc": "O'zbek adabiyotining birinchi romani: Otabek va Kumushning sevgi qissasi.", "pdf": "books/Õtgan_kunlar.pdf", "origin": "uz", "keys": ["otgankunlar", "otkankunlar"]},
+ {"id": "kecha-va-kunduz", "title": "Kecha va kunduz", "author": "Cho'lpon", "price": 0, "color": "#1f4e79", "tag": "Roman", "desc": "Jadidlar davri, Miryoqub va Zebi taqdiri haqida roman.", "pdf": "books/kecha_va_kunduz.pdf", "origin": "uz", "keys": ["kechavakunduz"]},
+ {"id": "mehrobdan-chayon", "title": "Mehrobdan chayon", "author": "Abdulla Qodiriy", "price": 30, "color": "#b7791f", "tag": "Roman", "desc": "Xonlik davri, saroy fitnalari va sevgi haqida tarixiy roman.", "pdf": "books/Mehrobdan_chayon.pdf", "origin": "uz", "keys": ["mehrobdanchayon"]},
+ {"id": "sarob", "title": "Sarob", "author": "Abdulla Qahhor", "price": 35, "color": "#5d6d7e", "tag": "Roman", "desc": "Abdulla Qahhorning mashhur romani.", "pdf": "books/Abdulla_Qahhor._Sarob_kitoblar_pdf.pdf", "origin": "uz", "keys": ["sarob"]},
+ {"id": "dunyoning-ishlari", "title": "Dunyoning ishlari", "author": "O'tkir Hoshimov", "price": 45, "color": "#34495e", "tag": "Qissa", "desc": "Ona, bolalik va hayot haqida samimiy asar.", "pdf": "books/Dunyoning_ishlari.pdf", "origin": "uz", "keys": ["dunyoningishlari"]},
+ {"id": "ikki-eshik-orasi", "title": "Ikki eshik orasi", "author": "O'tkir Hoshimov", "price": 70, "color": "#7b3f61", "tag": "Roman", "desc": "Hayot va taqdir haqida o'ylantiruvchi roman.", "pdf": "books/Ikki_eshik_orasi.pdf", "origin": "uz", "keys": ["ikkieshikorasi"]},
+ {"id": "nur-borki-soya-bor", "title": "Nur borki, soya bor", "author": "O'tkir Hoshimov", "price": 55, "color": "#455a64", "tag": "Roman", "desc": "O'tkir Hoshimovning hayotiy romani.", "pdf": "books/Nur_borki_soya_bor_Otkir_Hoshimov.pdf", "origin": "uz", "keys": ["nurborkisoyabor"]},
+ {"id": "bahor-qaytmaydi", "title": "Bahor qaytmaydi", "author": "O'tkir Hoshimov", "price": 30, "color": "#c2185b", "tag": "Qissa", "desc": "Sevgi haqida qissa («Sevishganlar xonasi» turkumidan).", "pdf": "books/Bahor_qaytmaydi_kitoblar_pdf.pdf", "origin": "uz", "keys": ["bahorqaytmaydi"]},
+ {"id": "asrga-tatigulik-kun", "title": "Asrga tatigulik kun", "author": "Chingiz Aytmatov", "price": 80, "color": "#8d6e63", "tag": "Roman", "desc": "Aytmatovning jahonga mashhur romani.", "pdf": "books/Asrga_tatigulik_kun.PDF", "origin": "world", "keys": ["asrgatatigulikkun"]},
+ {"id": "besh-bolali-yigitcha", "title": "Besh bolali yigitcha", "author": "Xudoyberdi To'xtaboyev", "price": 40, "color": "#d35400", "tag": "Bolalar", "desc": "Sarguzasht va hazilga boy roman.", "pdf": "books/Besh_bolali_yigitcha.pdf", "origin": "uz", "keys": ["beshbolaliyigitcha"]},
+ {"id": "goroglining-tugilishi", "title": "Go'ro'g'lining tug'ilishi", "author": "Xalq dostoni", "price": 35, "color": "#00796b", "tag": "Doston", "desc": "Go'ro'g'li turkumidagi dostonlardan biri.", "pdf": "books/Goroglining_tugilishi_doston.pdf", "origin": "uz", "keys": ["gorogliningtugilishi"]},
+ {"id": "boburnoma", "title": "Boburnoma", "author": "Zahiriddin Muhammad Bobur", "price": 100, "color": "#6d4c41", "tag": "Tarix", "desc": "Boburning o'z qalamidan tarixiy xotiralar (akademik nashr).", "pdf": "books/Boburnoma_akademik_nashr_kitoblar_pdf.pdf", "origin": "uz", "keys": ["boburnoma"]},
+ {"id": "on-negr-bolasi", "title": "O'n negr bolasi", "author": "Agata Kristi", "price": 50, "color": "#212121", "tag": "Detektiv", "desc": "Kristining eng mashhur detektiv romani.", "pdf": "books/Agata_Kristi_-_10_ta_negr_bolasi.pdf", "origin": "world", "keys": ["negrbolasi"]},
+ {"id": "alkimyogar", "title": "Alkimyogar", "author": "Paulo Koelo", "price": 45, "color": "#f39c12", "tag": "Roman", "desc": "O'z orzusi sari yo'l olgan cho'pon haqida masal-roman.", "pdf": "books/Alkimyogar_kitoblar_pdf.pdf", "origin": "world", "keys": ["alkimyogar"]},
+ {"id": "sherlok-xolms", "title": "Sherlok Xolms va doktor Uotsonning sarguzashtlari", "author": "Artur Konan Doyl", "price": 80, "color": "#37474f", "tag": "Detektiv", "desc": "Dunyoga mashhur detektiv Sherlok Xolms hikoyalari.", "pdf": "books/SHERLOK_XOLMS_VA___DOKTOR_UOTSONNING___SARGUZASHTLARI.pdf", "origin": "world", "keys": ["sherlokxolms"]},
+ {"id": "qizil-ajdarho", "title": "Qizil ajdarho", "author": "Tomas Xarris", "price": 85, "color": "#b71c1c", "tag": "Triller", "desc": "O'tkir syujetli psixologik triller.", "pdf": "books/Qizil_ajdarho.pdf", "origin": "world", "keys": ["qizilajdarho"]},
+ {"id": "yolgizlikning-yuz-yili", "title": "Yolg'izlikning yuz yili", "author": "Gabriel Garsia Markes", "price": 90, "color": "#2e7d32", "tag": "Roman", "desc": "Jahon adabiyotining buyuk romanlaridan biri.", "pdf": "books/Yolg_izlikning_yuz_yili_kitoblar_pdf.pdf", "origin": "world", "keys": ["yolgizlikningyuzyili"]},
+ {"id": "uliss", "title": "Uliss", "author": "Jeyms Joys", "price": 100, "color": "#283593", "tag": "Roman", "desc": "XX asr adabiyotining eng murakkab va mashhur romani.", "pdf": "books/Uliss_sarguzashtlari_kitoblar_pdf.pdf", "origin": "world", "keys": ["uliss"]},
+ {"id": "doktor-moro-oroli", "title": "Doktor Moro oroli", "author": "Gerbert Uells", "price": 40, "color": "#00838f", "tag": "Fantastika", "desc": "Ilmiy fantastika romani.", "pdf": "books/Doktor_Moro_oroli_kitoblar_pdf.pdf", "origin": "world", "keys": ["doktormoro"]},
+ {"id": "on-besh-yoshli-kapitan", "title": "O'n besh yoshli kapitan", "author": "Jyul Vern", "price": 75, "color": "#0277bd", "tag": "Sarguzasht", "desc": "Dengiz sarguzashtlari haqida roman.", "pdf": "books/On_besh_yoshli_kapitan_kitoblar_pdf.pdf", "origin": "world", "keys": ["onbeshyoshlikapitan"]},
+ {"id": "tom-soyerning-sarguzashtlari", "title": "Tom Soyerning boshidan kechirganlari", "author": "Mark Tven", "price": 45, "color": "#ef6c00", "tag": "Bolalar", "desc": "Sho'x bola Tomning sarguzashtlari.", "pdf": "books/Tom_Soyerning_boshidan_kechirganlari_kitoblar_pdf.pdf", "origin": "world", "keys": ["tomsoyerning"]},
+ {"id": "shahzoda-va-gado", "title": "Shahzoda va gado", "author": "Mark Tven", "price": 50, "color": "#6a1b9a", "tag": "Bolalar", "desc": "Ikki o'xshash bolaning taqdiri haqida asar.", "pdf": "books/Mark_Tven._Shahzoda_va_gado.pdf", "origin": "world", "keys": ["shahzodavagado"]},
+ {"id": "choliqushi", "title": "Choliqushi", "author": "Rashod Nuri Guntekin", "price": 75, "color": "#ad1457", "tag": "Roman", "desc": "Turk adabiyotining sevimli romani.", "pdf": "books/Choliqushi.pdf", "origin": "world", "keys": ["choliqushi"]},
+ {"id": "urush-odamlari", "title": "Urush odamlari", "author": "Nazar Eshonqul", "price": 25, "color": "#455a64", "tag": "Qissa", "desc": "Nazar Eshonqulning qissasi.", "pdf": "books/Urush_odamlari_kitoblar_pdf.pdf", "origin": "uz", "keys": ["urushodamlari"]},
+ {"id": "ogirlangan-bolalik", "title": "O'g'irlangan bolalik", "author": "Komil Sindarov", "price": 55, "color": "#4e342e", "tag": "Detektiv", "desc": "XXI asr o'zbek detektivi.", "pdf": "books/Ogirlangan_bolalik.pdf", "origin": "uz", "keys": ["ogirlanganbolalik"]},
+ {"id": "tosiqlarga-qaramay-sevdik", "title": "To'siqlarga qaramay sevdik", "author": "Mirach Chag'ri Oqtosh", "price": 45, "color": "#e91e63", "tag": "Roman", "desc": "Sevgi haqida roman.", "pdf": "books/Tosiqlarga_qaramay_sevdik_Mirach_Chagriy_Oqtosh.pdf", "origin": "world", "keys": ["tosiqlargaqaramay"]},
+ {"id": "sen-mening-qalbimdasan", "title": "Sen mening qalbimdasan", "author": "Mehmet Erjan", "price": 45, "color": "#d81b60", "tag": "Roman", "desc": "Sevgi va taqdir haqida roman.", "pdf": "books/Sen_mening_qalbimdasan.pdf", "origin": "world", "keys": ["senmeningqalbimdasan"]},
+ {"id": "bazilar-olisdan-sevarlar", "title": "Ba'zilar olisdan sevarlar", "author": "Halis Karabenli", "price": 50, "color": "#546e7a", "tag": "Roman", "desc": "Halis Karabenlining sevgi haqidagi kitobi.", "pdf": "books/Bazilar_olisdan_sevarlar_kitoblar_pdf.pdf", "origin": "world", "keys": ["bazilarolisdansevarlar"]},
+ {"id": "ogay-ona", "title": "O'gay ona", "author": "Ahmad Lutfiy Qozonchi", "price": 25, "color": "#795548", "tag": "Roman", "desc": "Ahmad Lutfiy Qozonchining romani.", "pdf": "books/O_gay_ona_kitoblar_pdf.pdf", "origin": "world", "keys": ["ogayona"]},
+ {"id": "hayotga-muhabbat", "title": "Hayotga muhabbat", "author": "Jek London", "price": 0, "color": "#2e9e57", "tag": "Hikoya", "desc": "Jek Londonning qisqa hikoyasi.", "pdf": "books/Hayotga_muhabbat.pdf", "origin": "world", "keys": ["hayotgamuhabbat"]},
+ {"id": "bori-ogli", "title": "Bo'ri o'g'li", "author": "Jek London", "price": 0, "color": "#33691e", "tag": "Hikoya", "desc": "Jek Londonning qisqa hikoyasi.", "pdf": "books/Bori_ogli_kitoblar_pdf.pdf", "origin": "world", "keys": ["boriogli"]},
+ {"id": "hech-bir-uchrashuv-tasodif-emas", "title": "Hech bir uchrashuv tasodif emas", "author": "Hakan Mengyuch", "price": 0, "color": "#00897b", "tag": "Hikmat", "desc": "Hayot falsafasi haqida qisqa kitob.", "pdf": "books/Hech_bir_uchrashuv_tasodif_emas.pdf", "origin": "world", "keys": ["hechbiruchrashuv"]},
+ {"id": "chol-va-dengiz", "title": "Chol va dengiz", "author": "Ernest Xeminguey", "price": 0, "color": "#0d47a1", "tag": "Qissa", "desc": "Baliqchi chol va katta baliq haqida mashhur qissa.", "pdf": "books/Chol_va_dengiz_kitoblar_pdf.pdf", "origin": "world", "keys": ["cholvadengiz"]},
+ {"id": "molxona", "title": "Molxona (Hayvonlar xo'jaligi)", "author": "Jorj Oruell", "price": 0, "color": "#6d4c41", "tag": "Qissa", "desc": "Hayvonlar xo'jaligi haqida g'aroyib qissa.", "pdf": "books/Molxona.pdf", "origin": "world", "keys": ["molxona"]},
+ {"id": "xorlanganlar", "title": "Xo'rlanganlar", "author": "Fyodor Dostoyevskiy", "price": 60, "color": "#3e2723", "tag": "Roman", "desc": "Dostoyevskiyning mashhur romani.", "pdf": "books/xorlanganlar.pdf", "keys": ["xorlanganl", "dostoyevskiy"], "origin": "world"},
+ {"id": "kulayotgan-odam", "title": "Kulayotgan odam", "author": "Viktor Gyugo", "price": 55, "color": "#4a148c", "tag": "Roman", "desc": "Fransuz adabiyotining mashhur romani.", "pdf": "books/kulayotgan-odam.pdf", "keys": ["kulayotganodam"], "origin": "world"},
+ {"id": "sariq-devni-minib", "title": "Sariq devni minib", "author": "Xudoyberdi To'xtaboyev", "price": 35, "color": "#e65100", "tag": "Bolalar", "desc": "Hamma sevib o'qiydigan sarguzasht va hazil to'la ertak-qissa.", "pdf": "books/sariq-devni-minib.pdf", "keys": ["sariqdevniminib"], "origin": "uz"},
+ {"id": "shum-bola", "title": "Shum bola", "author": "G'afur G'ulom", "price": 25, "color": "#2e7d32", "tag": "Qissa", "desc": "Kulgili va mungli bolalik xotiralari.", "pdf": "books/shum-bola.pdf", "keys": ["shumbola"], "origin": "uz"}
 ];
 
 const AUTHORS = {
@@ -408,6 +412,8 @@ const AUTHORS = {
  }
 };
 
+Object.assign(AUTHORS,{"Fyodor Dostoyevskiy": {"years": "1821–1881", "country": "Rossiya", "bio": "Rus yozuvchisi, jahon adabiyotining eng buyuk romanchilaridan biri. Asarlarida inson qalbining murakkab tomonlarini chuqur ochib bergan.", "works": ["Telba", "Jinoyat va jazo", "Aka-uka Karamazovlar", "Xo'rlanganlar"]}, "Viktor Gyugo": {"years": "1802–1885", "country": "Fransiya", "bio": "Fransuz yozuvchisi va shoiri, fransuz romantizmining yirik namoyandasi. Asarlari butun dunyoda sevib o'qiladi.", "works": ["Notr-Dam sobori", "Qashshoqlar", "Kulayotgan odam"]}, "G'afur G'ulom": {"years": "1903–1966", "country": "O'zbekiston", "bio": "O'zbek shoiri, yozuvchisi va olimi. Hayotiy va xalqona asarlari, ayniqsa «Shum bola» qissasi bilan tanilgan.", "works": ["Shum bola", "Netay", "Yodgor"]}});
+
 /* ====== HOLAT ====== */
 const tg = window.Telegram && Telegram.WebApp;
 if(tg){tg.ready();tg.expand();}
@@ -465,7 +471,7 @@ function openBook(id){
   const r=document.getElementById("reader");
   const meta=[a.years,a.country].filter(Boolean).join(" · ");
   const works=a.works&&a.works.length?'<div class="sec2">Mashhur asarlari</div><div class="chips">'+a.works.map(w=>'<span class="chip2">'+esc(w)+'</span>').join('')+'</div>':'';
-  const pdfBtn=b.pdf?'<button class="b big" onclick="openPdf(\''+b.pdf.replace(/'/g,"\\'")+'\')">📖 O\'qishni boshlash</button>':'<div class="txt">'+esc(b.text)+'</div>';
+  const pdfBtn=b.pdf?'<button class="b big" onclick="readBook(\''+b.id+'\')">📖 O\'qishni boshlash</button>':'<div class="txt">'+esc(b.text)+'</div>';
   r.innerHTML=
    '<button class="b alt" onclick="closeBook()">← Orqaga</button>'+
    '<div class="hero" style="background:linear-gradient(160deg,'+b.color+',#000a)"><div class="hero-t">'+esc(b.title)+'</div><div class="hero-a">'+esc(b.author)+'</div></div>'+
@@ -475,6 +481,48 @@ function openBook(id){
    works+
    '<div class="sec2">Kitob haqida</div><p class="bio">'+esc(b.desc)+'</p>';
   r.scrollTop=0;r.classList.add("show");
+}
+
+/* ====== PDF fayllarni avtomatik topish (GitHub'dagi books papkasidan) ====== */
+const REPO_FALLBACK={user:"moydinovbegzodbek51-byte",repo:"oltin-sahifa"};
+function repoInfo(){
+  try{
+    if(location.hostname.endsWith(".github.io")){
+      const r=location.pathname.split("/").filter(Boolean)[0];
+      return {user:location.hostname.split(".")[0],repo:r||location.hostname};
+    }
+  }catch(e){}
+  return REPO_FALLBACK;
+}
+function norm(x){return x.toLowerCase().normalize("NFKD").replace(/[^a-z0-9]/g,"")}
+async function listFiles(){
+  try{
+    const c=JSON.parse(localStorage.getItem("files_v2")||"null");
+    if(c&&Date.now()-c.t<3*3600e3&&c.list&&c.list.length)return c.list;
+  }catch(e){}
+  const r=repoInfo(), base="https://api.github.com/repos/"+r.user+"/"+r.repo+"/contents";
+  let list=[];
+  for(const dir of ["","/books"]){
+    try{
+      const res=await fetch(base+dir+"?per_page=100");
+      if(!res.ok)continue;
+      (await res.json()).forEach(f=>{if(f.type==="file"&&f.name.toLowerCase().endsWith(".pdf"))list.push(f.path)});
+    }catch(e){}
+  }
+  if(!list.length)throw new Error("bo'sh");
+  try{localStorage.setItem("files_v2",JSON.stringify({t:Date.now(),list}))}catch(e){}
+  return list;
+}
+async function readBook(id){
+  const b=BOOKS.find(x=>x.id===id);
+  let path=b.pdf;
+  try{
+    const list=await listFiles();
+    const f=list.find(n=>{const k=norm(n.split("/").pop());return (b.keys||[]).some(key=>k.includes(key))});
+    if(f)path=f;
+    else{toast("Bu kitob fayli GitHub'da topilmadi 📂");return}
+  }catch(e){}
+  openPdf(path);
 }
 function closeBook(){document.getElementById("reader").classList.remove("show")}
 function esc(s){return String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]))}
