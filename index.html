@@ -1,0 +1,531 @@
+<!doctype html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>Oltin Sahifa</title>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<style>
+:root{
+  --bg:var(--tg-theme-bg-color,#fff);
+  --text:var(--tg-theme-text-color,#1c1c1e);
+  --hint:var(--tg-theme-hint-color,#8a8a8e);
+  --card:var(--tg-theme-secondary-bg-color,#f2f2f7);
+  --btn:var(--tg-theme-button-color,#d99a1b);
+  --btntext:var(--tg-theme-button-text-color,#fff);
+  --gold:#d99a1b;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--bg);color:var(--text);font-family:-apple-system,Segoe UI,Roboto,sans-serif;padding-bottom:76px}
+header{position:sticky;top:0;z-index:5;background:var(--bg);padding:12px 16px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--card)}
+header h1{font-size:19px;margin:0}
+.coins{background:var(--card);padding:7px 13px;border-radius:20px;font-weight:700}
+main{padding:14px 16px}
+.tabs{position:fixed;bottom:0;left:0;right:0;display:flex;background:var(--bg);border-top:1px solid var(--card);padding-bottom:env(safe-area-inset-bottom)}
+.tabs button{flex:1;border:0;background:none;padding:10px 0 12px;font-size:12px;color:var(--hint)}
+.tabs button span{display:block;font-size:22px}
+.tabs button.on{color:var(--gold);font-weight:700}
+.sec{font-size:15px;font-weight:700;margin:18px 0 10px}
+.book{display:flex;gap:12px;background:var(--card);border-radius:14px;padding:10px;margin-bottom:10px}
+.cover{width:70px;height:100px;box-shadow:0 3px 8px #0004;border-radius:8px;flex:none;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:11px;text-align:center;padding:4px}
+.info{flex:1;min-width:0}
+.info b{display:block;font-size:15px}
+.info small{color:var(--hint);display:block;margin:2px 0 6px}
+.row{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.price{font-weight:700;color:var(--gold)}
+.free{color:#2e9e57;font-weight:700}
+.b{border:0;border-radius:10px;padding:8px 14px;background:var(--btn);color:var(--btntext);font-weight:600;font-size:14px}
+.b.alt{background:var(--bg);color:var(--text);border:1px solid var(--hint)}
+.b[disabled]{opacity:.45}
+.card{background:var(--card);border-radius:14px;padding:16px;margin-bottom:12px}
+.card h3{margin:0 0 6px;font-size:16px}
+.card p{margin:0 0 12px;color:var(--hint);font-size:14px}
+.gift{background:linear-gradient(135deg,#f6c453,#d9831b);color:#fff;text-align:center}
+.gift p{color:#fff}
+.gift .b{background:#fff;color:#b86b00}
+.search{width:100%;padding:11px 14px;border-radius:12px;border:0;background:var(--card);color:var(--text);font-size:15px;margin-bottom:6px}
+.reader{position:fixed;inset:0;background:var(--bg);z-index:20;overflow:auto;padding:16px;display:none}
+.reader.show{display:block}
+.reader h2{margin-top:6px}
+.reader .txt{line-height:1.7;font-size:17px;white-space:pre-wrap}
+.toast{position:fixed;top:70px;left:50%;transform:translateX(-50%);background:#222;color:#fff;padding:10px 18px;border-radius:20px;font-size:14px;opacity:0;transition:.3s;z-index:30;pointer-events:none;max-width:90%;text-align:center}
+.toast.show{opacity:1}
+.empty{text-align:center;color:var(--hint);padding:40px 10px}
+
+.filters{display:flex;gap:8px;overflow-x:auto;padding:4px 0 2px;scrollbar-width:none}
+.filters::-webkit-scrollbar{display:none}
+.fb{flex:none;border:0;border-radius:18px;padding:8px 14px;background:var(--card);color:var(--text);font-size:14px;font-weight:600}
+.fb.on{background:var(--btn);color:var(--btntext)}
+.cnt{display:inline-block;background:var(--card);color:var(--hint);border-radius:10px;padding:1px 8px;font-size:12px;margin-left:4px}
+.hero{border-radius:18px;padding:34px 18px;margin:14px 0;color:#fff;text-align:center;box-shadow:0 6px 18px #0003}
+.hero-t{font-size:24px;font-weight:800;line-height:1.2}
+.hero-a{margin-top:8px;opacity:.9;font-size:15px}
+.b.big{width:100%;padding:14px;font-size:16px;border-radius:14px;margin-bottom:6px}
+.acard{display:flex;gap:12px;align-items:center;background:var(--card);border-radius:14px;padding:14px;margin-top:18px}
+.avatar{width:52px;height:52px;border-radius:50%;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:18px;flex:none}
+.aname{font-weight:700;font-size:16px}
+.ameta{color:var(--hint);font-size:13px;margin-top:2px}
+.sec2{font-weight:700;font-size:15px;margin:18px 0 6px}
+.bio{margin:0;line-height:1.6;color:var(--text);font-size:15px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip2{background:var(--card);border-radius:14px;padding:6px 12px;font-size:13px}
+</style>
+</head>
+<body>
+<header><h1>📖 Oltin Sahifa</h1><div class="coins" id="coins">🪙 0</div></header>
+<main id="view"></main>
+<nav class="tabs">
+  <button data-t="shop"><span>📚</span>Kitoblar</button>
+  <button data-t="lib"><span>🔖</span>Kutubxonam</button>
+  <button data-t="bonus"><span>🎁</span>Bonus</button>
+</nav>
+<div class="reader" id="reader"></div>
+<div class="toast" id="toast"></div>
+
+<script>
+/* ====== SOZLAMALAR (shu yerni o'zgartiring) ====== */
+const CHANNELS = [
+  {id:"ch1", name:"Sahifa UZ (rasmiy kanal)", url:"https://t.me/sahifa_uz_offical"},
+  {id:"ch2", name:"Doncoin Tap", url:"https://t.me/doncointap"}
+];
+const WELCOME_COINS = 100;     // kirish sovg'asi
+const DAILY_BONUS = 10;        // kunlik bonus (har kuni +1 oshadi, max 30)
+const CHANNEL_BONUS = 50;      // har bir kanal uchun bonus
+
+/* ====== KITOBLAR ====== */
+/* price: 0 = bepul. Matnni "text" ga yoki "pdf" ga havola qo'ying. */
+const BOOKS = [
+ {"id": "own1", "title": "Mening she'rlarim", "author": "Muallif (siz)", "price": 0, "color": "#c0392b", "tag": "Muallif kitobi", "desc": "Muallifning birinchi she'rlar to'plami.", "text": "Bu yerga matnni yozing.", "origin": "uz"},
+ {"id": "own2", "title": "Mening kitobim", "author": "Muallif (siz)", "price": 40, "color": "#8e44ad", "tag": "Muallif kitobi", "desc": "Muallifning yangi kitobi. Tez orada!", "text": "Bu yerga matnni yozing.", "origin": "uz"},
+ {"id": "otkan-kunlar", "title": "O'tkan kunlar", "author": "Abdulla Qodiriy", "price": 0, "color": "#2c7a7b", "tag": "Roman", "desc": "O'zbek adabiyotining birinchi romani: Otabek va Kumushning sevgi qissasi.", "pdf": "books/Õtgan_kunlar.pdf", "origin": "uz"},
+ {"id": "kecha-va-kunduz", "title": "Kecha va kunduz", "author": "Cho'lpon", "price": 0, "color": "#1f4e79", "tag": "Roman", "desc": "Jadidlar davri, Miryoqub va Zebi taqdiri haqida roman.", "pdf": "books/kecha_va_kunduz.pdf", "origin": "uz"},
+ {"id": "mehrobdan-chayon", "title": "Mehrobdan chayon", "author": "Abdulla Qodiriy", "price": 30, "color": "#b7791f", "tag": "Roman", "desc": "Xonlik davri, saroy fitnalari va sevgi haqida tarixiy roman.", "pdf": "books/Mehrobdan_chayon.pdf", "origin": "uz"},
+ {"id": "sarob", "title": "Sarob", "author": "Abdulla Qahhor", "price": 35, "color": "#5d6d7e", "tag": "Roman", "desc": "Abdulla Qahhorning mashhur romani.", "pdf": "books/Abdulla_Qahhor._Sarob_kitoblar_pdf.pdf", "origin": "uz"},
+ {"id": "dunyoning-ishlari", "title": "Dunyoning ishlari", "author": "O'tkir Hoshimov", "price": 45, "color": "#34495e", "tag": "Qissa", "desc": "Ona, bolalik va hayot haqida samimiy asar.", "pdf": "books/Dunyoning_ishlari.pdf", "origin": "uz"},
+ {"id": "ikki-eshik-orasi", "title": "Ikki eshik orasi", "author": "O'tkir Hoshimov", "price": 70, "color": "#7b3f61", "tag": "Roman", "desc": "Hayot va taqdir haqida o'ylantiruvchi roman.", "pdf": "books/Ikki_eshik_orasi.pdf", "origin": "uz"},
+ {"id": "nur-borki-soya-bor", "title": "Nur borki, soya bor", "author": "O'tkir Hoshimov", "price": 55, "color": "#455a64", "tag": "Roman", "desc": "O'tkir Hoshimovning hayotiy romani.", "pdf": "books/Nur_borki_soya_bor_Otkir_Hoshimov.pdf", "origin": "uz"},
+ {"id": "bahor-qaytmaydi", "title": "Bahor qaytmaydi", "author": "O'tkir Hoshimov", "price": 30, "color": "#c2185b", "tag": "Qissa", "desc": "Sevgi haqida qissa («Sevishganlar xonasi» turkumidan).", "pdf": "books/Bahor_qaytmaydi_kitoblar_pdf.pdf", "origin": "uz"},
+ {"id": "asrga-tatigulik-kun", "title": "Asrga tatigulik kun", "author": "Chingiz Aytmatov", "price": 80, "color": "#8d6e63", "tag": "Roman", "desc": "Aytmatovning jahonga mashhur romani.", "pdf": "books/Asrga_tatigulik_kun.PDF", "origin": "world"},
+ {"id": "besh-bolali-yigitcha", "title": "Besh bolali yigitcha", "author": "Xudoyberdi To'xtaboyev", "price": 40, "color": "#d35400", "tag": "Bolalar", "desc": "Sarguzasht va hazilga boy roman.", "pdf": "books/Besh_bolali_yigitcha.pdf", "origin": "uz"},
+ {"id": "goroglining-tugilishi", "title": "Go'ro'g'lining tug'ilishi", "author": "Xalq dostoni", "price": 35, "color": "#00796b", "tag": "Doston", "desc": "Go'ro'g'li turkumidagi dostonlardan biri.", "pdf": "books/Goroglining_tugilishi_doston.pdf", "origin": "uz"},
+ {"id": "boburnoma", "title": "Boburnoma", "author": "Zahiriddin Muhammad Bobur", "price": 100, "color": "#6d4c41", "tag": "Tarix", "desc": "Boburning o'z qalamidan tarixiy xotiralar (akademik nashr).", "pdf": "books/Boburnoma_akademik_nashr_kitoblar_pdf.pdf", "origin": "uz"},
+ {"id": "on-negr-bolasi", "title": "O'n negr bolasi", "author": "Agata Kristi", "price": 50, "color": "#212121", "tag": "Detektiv", "desc": "Kristining eng mashhur detektiv romani.", "pdf": "books/Agata_Kristi_-_10_ta_negr_bolasi.pdf", "origin": "world"},
+ {"id": "alkimyogar", "title": "Alkimyogar", "author": "Paulo Koelo", "price": 45, "color": "#f39c12", "tag": "Roman", "desc": "O'z orzusi sari yo'l olgan cho'pon haqida masal-roman.", "pdf": "books/Alkimyogar_kitoblar_pdf.pdf", "origin": "world"},
+ {"id": "sherlok-xolms", "title": "Sherlok Xolms va doktor Uotsonning sarguzashtlari", "author": "Artur Konan Doyl", "price": 80, "color": "#37474f", "tag": "Detektiv", "desc": "Dunyoga mashhur detektiv Sherlok Xolms hikoyalari.", "pdf": "books/SHERLOK_XOLMS_VA___DOKTOR_UOTSONNING___SARGUZASHTLARI.pdf", "origin": "world"},
+ {"id": "qizil-ajdarho", "title": "Qizil ajdarho", "author": "Tomas Xarris", "price": 85, "color": "#b71c1c", "tag": "Triller", "desc": "O'tkir syujetli psixologik triller.", "pdf": "books/Qizil_ajdarho.pdf", "origin": "world"},
+ {"id": "yolgizlikning-yuz-yili", "title": "Yolg'izlikning yuz yili", "author": "Gabriel Garsia Markes", "price": 90, "color": "#2e7d32", "tag": "Roman", "desc": "Jahon adabiyotining buyuk romanlaridan biri.", "pdf": "books/Yolg_izlikning_yuz_yili_kitoblar_pdf.pdf", "origin": "world"},
+ {"id": "uliss", "title": "Uliss", "author": "Jeyms Joys", "price": 100, "color": "#283593", "tag": "Roman", "desc": "XX asr adabiyotining eng murakkab va mashhur romani.", "pdf": "books/Uliss_sarguzashtlari_kitoblar_pdf.pdf", "origin": "world"},
+ {"id": "doktor-moro-oroli", "title": "Doktor Moro oroli", "author": "Gerbert Uells", "price": 40, "color": "#00838f", "tag": "Fantastika", "desc": "Ilmiy fantastika romani.", "pdf": "books/Doktor_Moro_oroli_kitoblar_pdf.pdf", "origin": "world"},
+ {"id": "on-besh-yoshli-kapitan", "title": "O'n besh yoshli kapitan", "author": "Jyul Vern", "price": 75, "color": "#0277bd", "tag": "Sarguzasht", "desc": "Dengiz sarguzashtlari haqida roman.", "pdf": "books/On_besh_yoshli_kapitan_kitoblar_pdf.pdf", "origin": "world"},
+ {"id": "tom-soyerning-sarguzashtlari", "title": "Tom Soyerning boshidan kechirganlari", "author": "Mark Tven", "price": 45, "color": "#ef6c00", "tag": "Bolalar", "desc": "Sho'x bola Tomning sarguzashtlari.", "pdf": "books/Tom_Soyerning_boshidan_kechirganlari_kitoblar_pdf.pdf", "origin": "world"},
+ {"id": "shahzoda-va-gado", "title": "Shahzoda va gado", "author": "Mark Tven", "price": 50, "color": "#6a1b9a", "tag": "Bolalar", "desc": "Ikki o'xshash bolaning taqdiri haqida asar.", "pdf": "books/Mark_Tven._Shahzoda_va_gado.pdf", "origin": "world"},
+ {"id": "choliqushi", "title": "Choliqushi", "author": "Rashod Nuri Guntekin", "price": 75, "color": "#ad1457", "tag": "Roman", "desc": "Turk adabiyotining sevimli romani.", "pdf": "books/Choliqushi.pdf", "origin": "world"},
+ {"id": "urush-odamlari", "title": "Urush odamlari", "author": "Nazar Eshonqul", "price": 25, "color": "#455a64", "tag": "Qissa", "desc": "Nazar Eshonqulning qissasi.", "pdf": "books/Urush_odamlari_kitoblar_pdf.pdf", "origin": "uz"},
+ {"id": "ogirlangan-bolalik", "title": "O'g'irlangan bolalik", "author": "Komil Sindarov", "price": 55, "color": "#4e342e", "tag": "Detektiv", "desc": "XXI asr o'zbek detektivi.", "pdf": "books/Ogirlangan_bolalik.pdf", "origin": "uz"},
+ {"id": "tosiqlarga-qaramay-sevdik", "title": "To'siqlarga qaramay sevdik", "author": "Mirach Chag'ri Oqtosh", "price": 45, "color": "#e91e63", "tag": "Roman", "desc": "Sevgi haqida roman.", "pdf": "books/Tosiqlarga_qaramay_sevdik_Mirach_Chagriy_Oqtosh.pdf", "origin": "world"},
+ {"id": "sen-mening-qalbimdasan", "title": "Sen mening qalbimdasan", "author": "Mehmet Erjan", "price": 45, "color": "#d81b60", "tag": "Roman", "desc": "Sevgi va taqdir haqida roman.", "pdf": "books/Sen_mening_qalbimdasan.pdf", "origin": "world"},
+ {"id": "bazilar-olisdan-sevarlar", "title": "Ba'zilar olisdan sevarlar", "author": "Halis Karabenli", "price": 50, "color": "#546e7a", "tag": "Roman", "desc": "Halis Karabenlining sevgi haqidagi kitobi.", "pdf": "books/Bazilar_olisdan_sevarlar_kitoblar_pdf.pdf", "origin": "world"},
+ {"id": "ogay-ona", "title": "O'gay ona", "author": "Ahmad Lutfiy Qozonchi", "price": 25, "color": "#795548", "tag": "Roman", "desc": "Ahmad Lutfiy Qozonchining romani.", "pdf": "books/O_gay_ona_kitoblar_pdf.pdf", "origin": "world"},
+ {"id": "hayotga-muhabbat", "title": "Hayotga muhabbat", "author": "Jek London", "price": 0, "color": "#2e9e57", "tag": "Hikoya", "desc": "Jek Londonning qisqa hikoyasi.", "pdf": "books/Hayotga_muhabbat.pdf", "origin": "world"},
+ {"id": "bori-ogli", "title": "Bo'ri o'g'li", "author": "Jek London", "price": 0, "color": "#33691e", "tag": "Hikoya", "desc": "Jek Londonning qisqa hikoyasi.", "pdf": "books/Bori_ogli_kitoblar_pdf.pdf", "origin": "world"},
+ {"id": "hech-bir-uchrashuv-tasodif-emas", "title": "Hech bir uchrashuv tasodif emas", "author": "Hakan Mengyuch", "price": 0, "color": "#00897b", "tag": "Hikmat", "desc": "Hayot falsafasi haqida qisqa kitob.", "pdf": "books/Hech_bir_uchrashuv_tasodif_emas.pdf", "origin": "world"},
+ {"id": "chol-va-dengiz", "title": "Chol va dengiz", "author": "Ernest Xeminguey", "price": 0, "color": "#0d47a1", "tag": "Qissa", "desc": "Baliqchi chol va katta baliq haqida mashhur qissa.", "pdf": "books/Chol_va_dengiz_kitoblar_pdf.pdf", "origin": "world"},
+ {"id": "molxona", "title": "Molxona (Hayvonlar xo'jaligi)", "author": "Jorj Oruell", "price": 0, "color": "#6d4c41", "tag": "Qissa", "desc": "Hayvonlar xo'jaligi haqida g'aroyib qissa.", "pdf": "books/Molxona.pdf", "origin": "world"}
+];
+
+const AUTHORS = {
+ "Muallif (siz)": {
+  "years": "",
+  "country": "O'zbekiston",
+  "bio": "Muallif haqida ma'lumotni shu yerga yozing: qayerda tug'ilgan, nima bilan shug'ullanadi, nega yozadi.",
+  "works": []
+ },
+ "Abdulla Qodiriy": {
+  "years": "1894–1938",
+  "country": "O'zbekiston",
+  "bio": "O'zbek romanchiligining asoschisi. Uning «O'tkan kunlar» romani o'zbek adabiyotidagi birinchi roman hisoblanadi. 1938 yilda qatag'on qurboni bo'lgan, keyinroq oqlangan.",
+  "works": [
+   "O'tkan kunlar",
+   "Mehrobdan chayon",
+   "Obid ketmon"
+  ]
+ },
+ "Cho'lpon": {
+  "years": "1897–1938",
+  "country": "O'zbekiston",
+  "bio": "Asl ismi Abdulhamid Sulaymon o'g'li Yunusov. Shoir, yozuvchi, dramaturg va jadidchilik harakati vakili. 1938 yilda qatag'on qurboni bo'lgan.",
+  "works": [
+   "Kecha va kunduz",
+   "Buzilgan o'lkaga",
+   "Yorqinoy"
+  ]
+ },
+ "Abdulla Qahhor": {
+  "years": "1907–1968",
+  "country": "O'zbekiston",
+  "bio": "O'zbek hikoyachiligi va qissachiligining yirik namoyandasi. Hajviy va hayotiy asarlari bilan tanilgan, tili sodda va o'ta aniq.",
+  "works": [
+   "Sarob",
+   "Sinchalak",
+   "O'g'ri",
+   "Dahshat"
+  ]
+ },
+ "O'tkir Hoshimov": {
+  "years": "1941–2013",
+  "country": "O'zbekiston",
+  "bio": "O'zbekiston xalq yozuvchisi. Uning asarlari oddiy odamlarning hayoti, onaga, bolalikka muhabbat va vijdon mavzusida yozilgan.",
+  "works": [
+   "Dunyoning ishlari",
+   "Ikki eshik orasi",
+   "Nur borki, soya bor",
+   "Bahor qaytmaydi"
+  ]
+ },
+ "Xudoyberdi To'xtaboyev": {
+  "years": "1932–2020",
+  "country": "O'zbekiston",
+  "bio": "Bolalar yozuvchisi, o'zbek bolalar adabiyotining sevimli qalamkashi. Sarguzasht va hazilga boy asarlari avlodlar sevib o'qigan.",
+  "works": [
+   "Sariq devni minib",
+   "Besh bolali yigitcha",
+   "Shirin qovunlar mamlakati"
+  ]
+ },
+ "Xalq dostoni": {
+  "years": "",
+  "country": "O'zbekiston",
+  "bio": "Go'ro'g'li dostonlari turkumi o'zbek, turkman, ozarbayjon va boshqa turkiy xalqlar orasida mashhur. Dostonlar bahodir Go'ro'g'li va uning sarguzashtlarini kuylaydi, baxshilar tomonidan avloddan avlodga og'zaki aytib kelingan.",
+  "works": [
+   "Go'ro'g'lining tug'ilishi",
+   "Malikai ayyor",
+   "Chambil qamali"
+  ]
+ },
+ "Zahiriddin Muhammad Bobur": {
+  "years": "1483–1530",
+  "country": "O'zbekiston",
+  "bio": "Temuriy shahzoda, shoir va sarkarda, Hindistondagi Boburiylar davlatining asoschisi. «Boburnoma» asari o'z davrining eng qimmatli tarixiy va adabiy xotiralaridan biri.",
+  "works": [
+   "Boburnoma",
+   "Devon",
+   "Mubayyin"
+  ]
+ },
+ "Nazar Eshonqul": {
+  "years": "",
+  "country": "O'zbekiston",
+  "bio": "Zamonaviy o'zbek nosiri. Qissa va hikoyalari bilan tanilgan.",
+  "works": [
+   "Urush odamlari"
+  ]
+ },
+ "Komil Sindarov": {
+  "years": "",
+  "country": "O'zbekiston",
+  "bio": "Detektiv janrida ijod qiladigan o'zbek yozuvchisi. «O'g'irlangan bolalik» kitobi «XXI asr o'zbek detektivi» deb nomlangan.",
+  "works": [
+   "O'g'irlangan bolalik",
+   "Tergovchi"
+  ]
+ },
+ "Chingiz Aytmatov": {
+  "years": "1928–2008",
+  "country": "Qirg'iziston",
+  "bio": "Qirg'iz va jahon adabiyotining buyuk yozuvchisi. Asarlari o'nlab tillarga tarjima qilingan.",
+  "works": [
+   "Jamila",
+   "Alvido, Gulsari",
+   "Oq kema",
+   "Asrga tatigulik kun"
+  ]
+ },
+ "Agata Kristi": {
+  "years": "1890–1976",
+  "country": "Buyuk Britaniya",
+  "bio": "Ingliz detektiv yozuvchisi, «detektiv malikasi». Uning Erkyul Puaro va miss Marpl obrazlari butun dunyoda mashhur.",
+  "works": [
+   "O'n negr bolasi",
+   "Sharq ekspressidagi qotillik",
+   "Nil daryosidagi o'lim"
+  ]
+ },
+ "Paulo Koelo": {
+  "years": "1947 yilda tug'ilgan",
+  "country": "Braziliya",
+  "bio": "Braziliyalik yozuvchi. «Alkimyogar» romani dunyoda eng ko'p tarjima qilingan kitoblardan biri hisoblanadi.",
+  "works": [
+   "Alkimyogar",
+   "Piedra daryosi bo'yida o'tirib yig'ladim"
+  ]
+ },
+ "Artur Konan Doyl": {
+  "years": "1859–1930",
+  "country": "Shotlandiya, Buyuk Britaniya",
+  "bio": "Shifokor va yozuvchi. Dunyoga mashhur detektiv Sherlok Xolms obrazining muallifi.",
+  "works": [
+   "Qizil rangdagi etyud",
+   "To'rtlar belgisi",
+   "Baskervillar iti"
+  ]
+ },
+ "Tomas Xarris": {
+  "years": "1940 yilda tug'ilgan",
+  "country": "AQSh",
+  "bio": "Amerikalik yozuvchi. Psixologik triller janrida yozadi.",
+  "works": [
+   "Qizil ajdarho",
+   "Qo'zilar sukunati"
+  ]
+ },
+ "Gabriel Garsia Markes": {
+  "years": "1927–2014",
+  "country": "Kolumbiya",
+  "bio": "Kolumbiyalik yozuvchi, 1982 yil Nobel mukofoti sovrindori. «Sehrli realizm» uslubining yirik vakili.",
+  "works": [
+   "Yolg'izlikning yuz yili",
+   "Vabo davridagi muhabbat"
+  ]
+ },
+ "Jeyms Joys": {
+  "years": "1882–1941",
+  "country": "Irlandiya",
+  "bio": "Irland yozuvchisi, XX asr adabiyotining eng ta'sirli va murakkab ijodkorlaridan biri.",
+  "works": [
+   "Uliss",
+   "Dublinliklar"
+  ]
+ },
+ "Gerbert Uells": {
+  "years": "1866–1946",
+  "country": "Buyuk Britaniya",
+  "bio": "Ingliz yozuvchisi, ilmiy fantastikaning asoschilaridan biri.",
+  "works": [
+   "Vaqt mashinasi",
+   "Ko'rinmas odam",
+   "Dunyolar jangi",
+   "Doktor Moro oroli"
+  ]
+ },
+ "Jyul Vern": {
+  "years": "1828–1905",
+  "country": "Fransiya",
+  "bio": "Fransuz yozuvchisi, sarguzasht va ilmiy fantastika janrining yirik namoyandasi.",
+  "works": [
+   "Yer markaziga sayohat",
+   "Kapitan Grant bolalari",
+   "O'n besh yoshli kapitan"
+  ]
+ },
+ "Mark Tven": {
+  "years": "1835–1910",
+  "country": "AQSh",
+  "bio": "Amerikalik yozuvchi va hajvchi. Bolalar uchun yozgan asarlari butun dunyoda sevib o'qiladi.",
+  "works": [
+   "Tom Soyerning sarguzashtlari",
+   "Gekilberri Finnning sarguzashtlari",
+   "Shahzoda va gado"
+  ]
+ },
+ "Rashod Nuri Guntekin": {
+  "years": "1889–1956",
+  "country": "Turkiya",
+  "bio": "Turk yozuvchisi va dramaturgi. «Choliqushi» romani turk adabiyotining eng sevimli asarlaridan biri.",
+  "works": [
+   "Choliqushi"
+  ]
+ },
+ "Mirach Chag'ri Oqtosh": {
+  "years": "",
+  "country": "Turkiya",
+  "bio": "Zamonaviy turk yozuvchisi. Bu kitob 2021 yilda Toshkentda chop etilgan.",
+  "works": [
+   "To'siqlarga qaramay sevdik"
+  ]
+ },
+ "Mehmet Erjan": {
+  "years": "",
+  "country": "Turkiya",
+  "bio": "Zamonaviy turk yozuvchisi. Ishqiy va hissiy romanlar yozadi.",
+  "works": [
+   "Sen mening qalbimdasan"
+  ]
+ },
+ "Halis Karabenli": {
+  "years": "",
+  "country": "Turkiya",
+  "bio": "Zamonaviy turk yozuvchisi.",
+  "works": [
+   "Ba'zilar olisdan sevarlar"
+  ]
+ },
+ "Ahmad Lutfiy Qozonchi": {
+  "years": "",
+  "country": "Tatariston",
+  "bio": "Tatar adabiyoti vakili. «O'gay ona» romani o'zbek tiliga tarjima qilingan.",
+  "works": [
+   "O'gay ona"
+  ]
+ },
+ "Jek London": {
+  "years": "1876–1916",
+  "country": "AQSh",
+  "bio": "Amerikalik yozuvchi. Shimol, tabiat va insonning yashash uchun kurashi haqidagi asarlari bilan mashhur.",
+  "works": [
+   "Martin Iden",
+   "Oq so'yloq",
+   "Dengiz bo'risi",
+   "Hayotga muhabbat"
+  ]
+ },
+ "Hakan Mengyuch": {
+  "years": "",
+  "country": "Turkiya",
+  "bio": "Turkiyalik yozuvchi va musiqachi. Sufiylik falsafasiga asoslangan kitoblari minglab kitobxonlarni topgan.",
+  "works": [
+   "Men Nayman",
+   "Hech bir uchrashuv tasodif emas"
+  ]
+ },
+ "Ernest Xeminguey": {
+  "years": "1899–1961",
+  "country": "AQSh",
+  "bio": "Amerikalik yozuvchi, 1954 yil Nobel mukofoti sovrindori. Sodda va ixcham yozish uslubi bilan mashhur.",
+  "works": [
+   "Chol va dengiz",
+   "Alvido, qurol",
+   "Qo'ng'iroq kimga chalinadi"
+  ]
+ },
+ "Jorj Oruell": {
+  "years": "1903–1950",
+  "country": "Buyuk Britaniya",
+  "bio": "Ingliz yozuvchisi va jurnalisti. Totalitarizmni tanqid qilgan asarlari bilan tanilgan.",
+  "works": [
+   "Hayvonlar xo'jaligi",
+   "1984"
+  ]
+ }
+};
+
+/* ====== HOLAT ====== */
+const tg = window.Telegram && Telegram.WebApp;
+if(tg){tg.ready();tg.expand();}
+const KEY="tilla_sahifa_v2";
+let S = load();
+function load(){
+  try{const d=JSON.parse(localStorage.getItem(KEY));if(d){d.channels=d.channels||{};return d}}catch(e){}
+  return {coins:WELCOME_COINS,owned:["own1","otkan-kunlar","kecha-va-kunduz"],lastDaily:"",streak:0,channels:{},welcome:true};
+}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+const today=()=>new Date().toISOString().slice(0,10);
+const yesterday=()=>new Date(Date.now()-864e5).toISOString().slice(0,10);
+let tab="shop", q="", flt="all";
+function setF(f){flt=f;render()}
+
+function toast(m){const t=document.getElementById("toast");t.textContent=m;t.classList.add("show");setTimeout(()=>t.classList.remove("show"),2200)}
+function buzz(){try{tg.HapticFeedback.notificationOccurred("success")}catch(e){}}
+
+/* ====== AMALLAR ====== */
+function buy(id){
+  const b=BOOKS.find(x=>x.id===id);
+  if(S.owned.includes(id))return;
+  if(S.coins<b.price){toast("Tanga yetmaydi. Bonus bo'limidan oling 🎁");return}
+  S.coins-=b.price;S.owned.push(id);save();buzz();toast("Sotib olindi: "+b.title+" ✅");render();
+}
+function getFree(id){ if(!S.owned.includes(id)){S.owned.push(id);save();toast("Kutubxonaga qo'shildi ✅");render();} }
+function dailyClaim(){
+  if(S.lastDaily===today())return;
+  S.streak = S.lastDaily===yesterday()? Math.min(S.streak+1,20):0;
+  const amount=DAILY_BONUS+S.streak;
+  S.coins+=amount;S.lastDaily=today();save();buzz();toast("+"+amount+" tanga 🎉");render();
+}
+function channelClaim(id){
+  const c=CHANNELS.find(x=>x.id===id);
+  if(S.channels[id])return;
+  if(tg&&tg.openTelegramLink)tg.openTelegramLink(c.url);else window.open(c.url,"_blank");
+  setTimeout(()=>{S.channels[id]=true;S.coins+=CHANNEL_BONUS;save();buzz();toast("+"+CHANNEL_BONUS+" tanga 🎉");render()},3500);
+}
+function openPdf(path){
+  let u;
+  try{
+    const base=(location.protocol==="http:"||location.protocol==="https:")?location.href:null;
+    if(!base)throw new Error("preview");
+    u=new URL(path.split('/').map(encodeURIComponent).join('/'),base).href;
+  }catch(e){
+    toast("PDF faqat GitHub'ga joylangan sahifada ochiladi 🌐");
+    return;
+  }
+  if(tg&&tg.openLink)tg.openLink(u);else window.open(u,"_blank");
+}
+function initials(n){return n.replace(/[^A-Za-zʻ'’ ]/g,"").split(" ").filter(Boolean).slice(0,2).map(x=>x[0].toUpperCase()).join("")||"✍"}
+function openBook(id){
+  const b=BOOKS.find(x=>x.id===id);
+  const a=AUTHORS[b.author]||{years:"",country:"",bio:"",works:[]};
+  const r=document.getElementById("reader");
+  const meta=[a.years,a.country].filter(Boolean).join(" · ");
+  const works=a.works&&a.works.length?'<div class="sec2">Mashhur asarlari</div><div class="chips">'+a.works.map(w=>'<span class="chip2">'+esc(w)+'</span>').join('')+'</div>':'';
+  const pdfBtn=b.pdf?'<button class="b big" onclick="openPdf(\''+b.pdf.replace(/'/g,"\\'")+'\')">📖 O\'qishni boshlash</button>':'<div class="txt">'+esc(b.text)+'</div>';
+  r.innerHTML=
+   '<button class="b alt" onclick="closeBook()">← Orqaga</button>'+
+   '<div class="hero" style="background:linear-gradient(160deg,'+b.color+',#000a)"><div class="hero-t">'+esc(b.title)+'</div><div class="hero-a">'+esc(b.author)+'</div></div>'+
+   pdfBtn+
+   '<div class="acard"><div class="avatar" style="background:'+b.color+'">'+esc(initials(b.author))+'</div><div><div class="aname">'+esc(b.author)+'</div><div class="ameta">'+esc(meta)+'</div></div></div>'+
+   '<div class="sec2">Yozuvchi haqida</div><p class="bio">'+esc(a.bio||"Ma'lumot tez orada qo'shiladi.")+'</p>'+
+   works+
+   '<div class="sec2">Kitob haqida</div><p class="bio">'+esc(b.desc)+'</p>';
+  r.scrollTop=0;r.classList.add("show");
+}
+function closeBook(){document.getElementById("reader").classList.remove("show")}
+function esc(s){return String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]))}
+
+/* ====== KO'RINISH ====== */
+function bookRow(b,mode){
+  const owned=S.owned.includes(b.id);
+  let right;
+  if(owned) right='<button class="b" onclick="openBook(\''+b.id+'\')">O\'qish</button>';
+  else if(b.price===0) right='<button class="b" onclick="getFree(\''+b.id+'\')">Bepul olish</button>';
+  else right='<button class="b" onclick="buy(\''+b.id+'\')">Olish</button>';
+  const p=b.price===0?'<span class="free">BEPUL</span>':'<span class="price">🪙 '+b.price+'</span>';
+  return '<div class="book"><div class="cover" style="background:linear-gradient(160deg,'+b.color+',#000a);">'+esc(b.title)+'</div><div class="info"><b>'+esc(b.title)+'</b><small>'+esc(b.author)+' · '+esc(b.tag)+'</small><small style="color:var(--text)">'+esc(b.desc)+'</small><div class="row">'+(owned?'<span class="free">✓ Sizda bor</span>':p)+right+'</div></div></div>';
+}
+function render(){
+  document.getElementById("coins").textContent="🪙 "+S.coins;
+  document.querySelectorAll(".tabs button").forEach(b=>b.classList.toggle("on",b.dataset.t===tab));
+  const v=document.getElementById("view");
+  if(tab==="shop"){
+    const ql=q.toLowerCase();
+    let list=BOOKS.filter(b=>(b.title+" "+b.author).toLowerCase().includes(ql));
+    if(flt==="uz")list=list.filter(b=>b.origin==="uz");
+    if(flt==="world")list=list.filter(b=>b.origin==="world");
+    if(flt==="free")list=list.filter(b=>b.price===0);
+    const byP=(x,y)=>x.price-y.price;
+    const own=list.filter(b=>b.tag==="Muallif kitobi");
+    const uz=list.filter(b=>b.tag!=="Muallif kitobi"&&b.origin==="uz").sort(byP);
+    const wd=list.filter(b=>b.origin==="world").sort(byP);
+    let h='';
+    if(S.welcome){h+='<div class="card gift"><h3>🎁 Xush kelibsiz!</h3><p>Sizga '+WELCOME_COINS+' tanga va 3 ta bepul kitob sovg\'a qilindi.</p><button class="b" onclick="S.welcome=false;save();render()">Rahmat!</button></div>'}
+    h+='<input class="search" placeholder="🔍 Kitob yoki muallif qidirish" value="'+esc(q)+'" oninput="q=this.value;render();var i=document.querySelector(\'.search\');i.focus();i.setSelectionRange(i.value.length,i.value.length)">';
+    const F=[["all","Hammasi"],["uz","🇺🇿 O'zbek"],["world","🌍 Jahon"],["free","🆓 Bepul"]];
+    h+='<div class="filters">'+F.map(f=>'<button class="fb'+(flt===f[0]?' on':'')+'" onclick="setF(\''+f[0]+'\')">'+f[1]+'</button>').join('')+'</div>';
+    if(own.length)h+='<div class="sec">✍️ Muallif kitoblari <span class="cnt">'+own.length+'</span></div>'+own.map(b=>bookRow(b)).join('');
+    if(uz.length)h+='<div class="sec">🇺🇿 O\'zbek adabiyoti <span class="cnt">'+uz.length+'</span></div>'+uz.map(b=>bookRow(b)).join('');
+    if(wd.length)h+='<div class="sec">🌍 Jahon adabiyoti <span class="cnt">'+wd.length+'</span></div>'+wd.map(b=>bookRow(b)).join('');
+    if(!list.length)h+='<div class="empty">Hech narsa topilmadi</div>';
+    v.innerHTML=h;
+  } else if(tab==="lib"){
+    const mine=BOOKS.filter(b=>S.owned.includes(b.id));
+    v.innerHTML=mine.length?mine.map(b=>bookRow(b)).join(''):'<div class="empty">Kutubxonangiz bo\'sh.<br>Kitoblar bo\'limidan tanlang 📚</div>';
+  } else {
+    const done=S.lastDaily===today();
+    v.innerHTML=
+     '<div class="card"><h3>📅 Kunlik bonus</h3><p>Har kuni kiring va tanga oling. Ketma-ket kirsangiz, bonus oshadi! Hozirgi seriya: '+(S.streak+1)+' kun</p><button class="b" '+(done?'disabled':'')+' onclick="dailyClaim()">'+(done?'Bugun olingan ✓':'Olish (+'+(DAILY_BONUS+(S.lastDaily===yesterday()?Math.min(S.streak+1,20):0))+' 🪙)')+'</button></div>'+
+     CHANNELS.map(c=>'<div class="card"><h3>📢 '+esc(c.name)+'</h3><p>Kanalga obuna bo\'ling va '+CHANNEL_BONUS+' tanga oling (bir marta).</p><button class="b" '+(S.channels[c.id]?'disabled':'')+' onclick="channelClaim(\''+c.id+'\')">'+(S.channels[c.id]?'Olingan ✓':'Obuna bo\'lish (+'+CHANNEL_BONUS+' 🪙)')+'</button></div>').join('')+
+     '<div class="card"><h3>👥 Do\'st taklif qilish</h3><p>Tez orada: har bir do\'st uchun tanga olasiz.</p></div>';
+  }
+}
+document.querySelectorAll(".tabs button").forEach(b=>b.onclick=()=>{tab=b.dataset.t;render();window.scrollTo(0,0)});
+render();
+</script>
+</body>
+</html>
