@@ -69,6 +69,17 @@ main{padding:14px 16px}
 .bio{margin:0;line-height:1.6;color:var(--text);font-size:15px}
 .chips{display:flex;flex-wrap:wrap;gap:8px}
 .chip2{background:var(--card);border-radius:14px;padding:6px 12px;font-size:13px}
+
+.pv{position:fixed;inset:0;background:#3a3a3a;z-index:25;display:none;flex-direction:column}
+.pv.show{display:flex}
+.pvbar{display:flex;align-items:center;gap:6px;padding:8px 10px;background:var(--bg);color:var(--text);border-bottom:1px solid var(--card)}
+.pvbar .t{flex:1;min-width:0;font-weight:700;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pvbar .pg{font-size:12px;color:var(--hint);white-space:nowrap}
+.pvbtn{border:0;border-radius:8px;background:var(--card);color:var(--text);padding:6px 11px;font-size:15px;font-weight:700}
+#pvbody{flex:1;overflow:auto;-webkit-overflow-scrolling:touch;position:relative;padding:8px 0}
+.pvpage{margin:0 auto 8px;background:#fff;position:relative}
+.pvpage canvas{display:block;width:100%;height:100%}
+.pvload{color:#fff;text-align:center;padding:60px 20px;line-height:1.6}
 </style>
 </head>
 <body>
@@ -80,6 +91,7 @@ main{padding:14px 16px}
   <button data-t="bonus"><span>🎁</span>Bonus</button>
 </nav>
 <div class="reader" id="reader"></div>
+<div class="pv" id="pv"><div class="pvbar"><button class="pvbtn" onclick="pvClose()">←</button><div class="t" id="pvtitle"></div><span class="pg" id="pvpg"></span><button class="pvbtn" onclick="pvZoom(-0.5)">−</button><button class="pvbtn" onclick="pvZoom(0.5)">+</button></div><div id="pvbody"></div></div>
 <div class="toast" id="toast"></div>
 
 <script>
@@ -417,7 +429,8 @@ Object.assign(AUTHORS,{"Fyodor Dostoyevskiy": {"years": "1821–1881", "country"
 /* ====== HOLAT ====== */
 const tg = window.Telegram && Telegram.WebApp;
 if(tg){tg.ready();tg.expand();}
-const KEY="tilla_sahifa_v2";
+const UID=(tg&&tg.initDataUnsafe&&tg.initDataUnsafe.user&&tg.initDataUnsafe.user.id)||"guest";
+const KEY="oltin_sahifa_u"+UID;
 let S = load();
 function load(){
   try{const d=JSON.parse(localStorage.getItem(KEY));if(d){d.channels=d.channels||{};return d}}catch(e){}
@@ -480,7 +493,7 @@ function openBook(id){
    '<div class="sec2">Yozuvchi haqida</div><p class="bio">'+esc(a.bio||"Ma'lumot tez orada qo'shiladi.")+'</p>'+
    works+
    '<div class="sec2">Kitob haqida</div><p class="bio">'+esc(b.desc)+'</p>';
-  r.scrollTop=0;r.classList.add("show");
+  r.scrollTop=0;r.classList.add("show");try{tg.BackButton.show()}catch(e){}
 }
 
 /* ====== PDF fayllarni avtomatik topish (GitHub'dagi books papkasidan) ====== */
@@ -522,9 +535,111 @@ async function readBook(id){
     if(f)path=f;
     else{toast("Bu kitob fayli GitHub'da topilmadi 📂");return}
   }catch(e){}
-  openPdf(path);
+  openPdfViewer(path,b);
 }
-function closeBook(){document.getElementById("reader").classList.remove("show")}
+
+/* ====== PDF'ni ilova ichida o'qish (PDF.js) ====== */
+let pvDoc=null,pvZ=1,pvBook=null,pvObs=null,pvPages=[],pvRatio=1.4,pvCur=1,pvPath="",pvT=null;
+function loadPdfJs(){
+  if(window.pdfjsLib)return Promise.resolve();
+  return new Promise((res,rej)=>{
+    const sc=document.createElement("script");
+    sc.src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js";
+    sc.onload=()=>{pdfjsLib.GlobalWorkerOptions.workerSrc="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";res()};
+    sc.onerror=()=>rej(new Error("pdfjs"));
+    document.head.appendChild(sc);
+  });
+}
+async function openPdfViewer(path,b){
+  pvBook=b;pvPath=path;pvZ=1;
+  const pv=document.getElementById("pv"),body=document.getElementById("pvbody");
+  pv.classList.add("show");
+  document.getElementById("pvtitle").textContent=b.title;
+  document.getElementById("pvpg").textContent="";
+  body.innerHTML='<div class="pvload">⏳ Kitob yuklanmoqda...<br>Birinchi ochilishda bir oz vaqt ketadi</div>';
+  try{
+    await loadPdfJs();
+    const url=new URL(path.split("/").map(encodeURIComponent).join("/"),location.href).href;
+    pvDoc=await pdfjsLib.getDocument({url,disableAutoFetch:true,rangeChunkSize:262144}).promise;
+    const p1=await pvDoc.getPage(1),v=p1.getViewport({scale:1});
+    pvRatio=v.height/v.width;
+    let start=1;try{start=+localStorage.getItem(KEY+"_p_"+b.id)||1}catch(e){}
+    pvLayout(Math.min(start,pvDoc.numPages));
+  }catch(e){
+    body.innerHTML='<div class="pvload">Kitobni ilova ichida ochib bo\'lmadi 😔<br><br><button class="b" onclick="openPdf(pvPath)">🌐 Brauzerda ochish</button></div>';
+  }
+}
+function pvLayout(goto){
+  const body=document.getElementById("pvbody");
+  if(pvObs)pvObs.disconnect();
+  body.innerHTML="";pvPages=[];
+  const w=Math.floor(body.clientWidth*pvZ),h=Math.round(w*pvRatio);
+  for(let i=1;i<=pvDoc.numPages;i++){
+    const d=document.createElement("div");
+    d.className="pvpage";d.dataset.n=i;d.style.width=w+"px";d.style.height=h+"px";
+    body.appendChild(d);pvPages.push({el:d,r:false,busy:false});
+  }
+  pvObs=new IntersectionObserver(es=>es.forEach(e=>{
+    const n=+e.target.dataset.n;
+    if(e.isIntersecting)pvRender(n);else pvFree(n);
+  }),{root:body,rootMargin:"900px 0px"});
+  pvPages.forEach(x=>pvObs.observe(x.el));
+  body.scrollTop=pvPages[goto-1].el.offsetTop-8;
+  pvUpdate();
+}
+async function pvRender(n){
+  const pg=pvPages[n-1];
+  if(!pg||pg.r||pg.busy)return;
+  pg.busy=true;
+  const doc=pvDoc;
+  try{
+    const page=await doc.getPage(n);
+    const w=parseInt(pg.el.style.width),v1=page.getViewport({scale:1});
+    const dpr=Math.min(window.devicePixelRatio||1,2);
+    const vp=page.getViewport({scale:w/v1.width*dpr});
+    const c=document.createElement("canvas");
+    c.width=Math.floor(vp.width);c.height=Math.floor(vp.height);
+    await page.render({canvasContext:c.getContext("2d"),canvas:c,viewport:vp}).promise;
+    if(doc===pvDoc&&pvPages[n-1]===pg){
+      pg.el.style.height=Math.round(w*v1.height/v1.width)+"px";
+      pg.el.innerHTML="";pg.el.appendChild(c);pg.r=true;
+    }
+    page.cleanup();
+  }catch(e){}
+  pg.busy=false;
+}
+function pvFree(n){const pg=pvPages[n-1];if(pg&&pg.r){pg.el.innerHTML="";pg.r=false}}
+function pvUpdate(){
+  const body=document.getElementById("pvbody");
+  if(!pvPages.length)return;
+  const mid=body.scrollTop+body.clientHeight/3;
+  let lo=0,hi=pvPages.length-1;
+  while(lo<hi){const m=(lo+hi+1)>>1;if(pvPages[m].el.offsetTop<=mid)lo=m;else hi=m-1}
+  pvCur=lo+1;
+  document.getElementById("pvpg").textContent=pvCur+" / "+pvPages.length;
+  try{localStorage.setItem(KEY+"_p_"+pvBook.id,pvCur)}catch(e){}
+}
+function pvZoom(d){
+  if(!pvDoc)return;
+  const z=Math.max(1,Math.min(3,pvZ+d));
+  if(z===pvZ)return;
+  pvZ=z;pvLayout(pvCur);
+}
+function pvClose(){
+  document.getElementById("pv").classList.remove("show");
+  if(pvObs)pvObs.disconnect();
+  document.getElementById("pvbody").innerHTML="";
+  pvPages=[];
+  if(pvDoc){try{pvDoc.destroy()}catch(e){}pvDoc=null}
+}
+document.getElementById("pvbody").addEventListener("scroll",()=>{
+  if(pvT)return;
+  pvT=setTimeout(()=>{pvT=null;pvUpdate()},150);
+});
+try{tg.BackButton.onClick(()=>{
+  if(document.getElementById("pv").classList.contains("show"))pvClose();else closeBook();
+})}catch(e){}
+function closeBook(){document.getElementById("reader").classList.remove("show");try{tg.BackButton.hide()}catch(e){}}
 function esc(s){return String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]))}
 
 /* ====== KO'RINISH ====== */
